@@ -1,0 +1,17 @@
+{
+  "name": "dwc-example-panel",
+  "version": "1.0.0",
+  "description": "A minimal example DuetWebControl plugin: registers a single custom page/panel. A starter template, and the dependency used by the Flexible Layouts example gallery layout.",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/jaysuk/dwc-example-panel",
+  "scripts": {
+    "typecheck": "dwc-plugin-typecheck",
+    "verify-build": "dwc-plugin-verify-build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "vue": "^3.5.30",
+    "vuetify": "^4.1.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+	"id": "ExamplePanel",
+	"name": "Example Panel",
+	"author": "Your Name",
+	"version": "1.0.0",
+	"license": "MIT",
+	"homepage": "https://github.com/jaysuk/dwc-example-panel",
+	"dwcVersion": "auto",
+	"tags": ["example", "template", "panel"]
+}
