@@ -1,54 +1,53 @@
-# Example Panel — a minimal DuetWebControl plugin
+# Flexible Layouts Example — a DuetWebControl plugin
 
-A tiny, heavily-commented DWC plugin that registers **one new page**. Use it as:
+A small, heavily-commented DWC plugin that showcases the **two ways a plugin's UI appears inside the
+[Flexible Layouts](https://github.com/jaysuk/Flexible-Layouts) plugin**:
 
-- a **starter template** for building your own DWC plugin, and
-- the **dependency** featured by the [Flexible Layouts](https://github.com/jaysuk/Flexible-Layouts)
-  example gallery layout — so you can test Flexible Layouts' dependency-aware import.
+1. a full **page** (`src/ExamplePage.vue`), and
+2. a compact **panel** (`src/ExamplePanel.vue`) designed to sit in a grid cell.
 
-## What it does
+Use it as a **starter template** for your own DWC plugin, and as the **dependency** featured by the
+Flexible Layouts example gallery layout (so you can test dependency-aware import).
 
-`src/index.ts` calls `registerRoute(...)` to add a page at `/Plugins/ExamplePanel` (it appears in the
-**Control** menu). `src/ExamplePanelPage.vue` is the page itself: it reads live state from the object
-model (machine name, status, tool temperature) and sends an `M117` message to the Duet on a button
-press. That's the whole plugin — three files plus the manifest.
+## Where things show up
+
+Both are registered as routes under the **Plugins** menu category (`src/index.ts`), so:
+
+- In **DuetWebControl** they appear together under **Plugins → Example Page / Example Panel** in the
+  navigation — and nowhere else.
+- In **Flexible Layouts** they appear automatically in **Add widget → Plugins**. Flexible Layouts
+  discovers every plugin route; you drop either one onto a custom page as a *Plugin page* widget. The
+  compact panel is the one you'll usually want in a grid cell.
+
+You do **not** add these via Flexible Layouts' *Manage pages* dialog — that's only for your own custom
+pages. Plugin pages appear in the navigation by themselves once the plugin is installed and started.
 
 ```
-plugin.json              manifest (id, name, version, dwcVersion)
-src/index.ts             entry — registers the route
-src/ExamplePanelPage.vue the page component
+plugin.json            manifest (id: FlexLayoutsExample)
+src/index.ts           entry — registers the page + panel routes under "Plugins"
+src/ExamplePage.vue    the full-page view
+src/ExamplePanel.vue   the compact, embeddable panel
 ```
 
 ## Build & install
 
-This plugin uses the same `dwc-plugin-*` tooling as Flexible Layouts.
+Uses the same `dwc-plugin-*` tooling as Flexible Layouts (provided by the `dwc-plugin-test-kit` devDep).
 
 ```sh
 npm install
-# point at a DuetWebControl checkout to build against:
 DWC_DIR=/path/to/DuetWebControl npm run typecheck
-DWC_DIR=/path/to/DuetWebControl npm run verify-build
+DWC_DIR=/path/to/DuetWebControl npm run verify-build   # -> FlexLayoutsExample-1.0.0.zip
 ```
 
-`verify-build` produces `ExamplePanel-1.0.0.zip`. Install it in DWC via **Settings → General →
-Plugins → Install plugin**, then **Start** it. The new page appears under **Control → Example Panel**.
-
-## Using it with Flexible Layouts
-
-Once installed, add a **Plugin page** widget in a Flexible Layouts page and pick *Example Panel*, or
-import the example gallery layout that already embeds it. If you import that layout **without** this
-plugin installed, Flexible Layouts will warn you that *Example Panel* is required — that's the
-dependency check working as intended.
+Install the ZIP via **Settings → General → Plugins → Install plugin**, then **Start** it.
 
 ## Make it your own
 
 1. Change `id`, `name`, `author`, `homepage` in `plugin.json` (the `id` must be unique).
-2. Rename the route name / `path` / `caption` in `src/index.ts`.
-3. Build your UI in `ExamplePanelPage.vue` (or add more routes / a settings tab — see the DWC plugin
-   docs and the Flexible Layouts source for richer examples).
+2. Rename the routes / paths / captions in `src/index.ts` (keep paths under `/Plugins/<id>/…`).
+3. Build your UI in the two `.vue` files — or add more routes, a settings tab, etc.
 
 > External plugins may only import DWC's externalised API (`@/plugins`, `@/stores/*`, `vue`,
-> `vue-router`, `pinia`, `vuetify/components`, `@duet3d/*`). Other `@/...` internals won't resolve in
-> the built bundle.
+> `vue-router`, `pinia`, `vuetify/components`, `@duet3d/*`). Other `@/...` internals won't resolve.
 
 MIT licensed — copy freely.

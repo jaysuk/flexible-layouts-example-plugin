@@ -1,10 +1,10 @@
 {
-	"id": "ExamplePanel",
-	"name": "Example Panel",
+	"id": "FlexLayoutsExample",
+	"name": "Flexible Layouts Example",
 	"author": "Your Name",
 	"version": "1.0.0",
 	"license": "MIT",
-	"homepage": "https://github.com/jaysuk/dwc-example-panel",
+	"homepage": "https://github.com/jaysuk/flexible-layouts-example-plugin",
 	"dwcVersion": "auto",
-	"tags": ["example", "template", "panel"]
+	"tags": ["example", "template", "flexible-layouts"]
 }

@@ -1,10 +1,10 @@
 {
-  "name": "dwc-example-panel",
+  "name": "flexible-layouts-example-plugin",
   "version": "1.0.0",
-  "description": "A minimal example DuetWebControl plugin: registers a single custom page/panel. A starter template, and the dependency used by the Flexible Layouts example gallery layout.",
+  "description": "Example DuetWebControl plugin showing the two ways a plugin surfaces in Flexible Layouts: a full page and a compact panel. A starter template, and the dependency used by the example gallery layout.",
   "private": true,
   "license": "MIT",
-  "homepage": "https://github.com/jaysuk/dwc-example-panel",
+  "homepage": "https://github.com/jaysuk/flexible-layouts-example-plugin",
   "scripts": {
     "typecheck": "dwc-plugin-typecheck",
     "verify-build": "dwc-plugin-verify-build"

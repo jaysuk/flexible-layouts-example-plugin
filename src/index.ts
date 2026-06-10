@@ -1,36 +1,45 @@
 /**
- * Example Panel - entry point.
+ * Flexible Layouts Example - entry point.
  *
- * DWC runs this module once when the plugin is loaded. Anything you do here at the top level
- * (registering routes, settings tabs, themes, i18n, event listeners) is how a plugin plugs itself
- * into DuetWebControl. This example does the simplest useful thing: it registers ONE new page.
+ * DWC runs this module once when the plugin loads. This example registers TWO routes to showcase the
+ * two ways a plugin's UI gets surfaced inside Flexible Layouts:
  *
- * That page then:
- *   - appears in DWC's navigation menu (under "Control" here), and
- *   - can be embedded by the Flexible Layouts "Plugin page" widget, which is what the companion
- *     example layout does (see the gallery). Importing that layout without this plugin installed is
- *     how you test Flexible Layouts' dependency-aware import (it warns that "Example Panel" is needed).
+ *   1. a full PAGE   (ExamplePage.vue)  - a whole-page view, and
+ *   2. a compact PANEL (ExamplePanel.vue) - a small component sized to sit in a grid cell.
  *
- * External plugins may only import DWC's *externalised* API surface - notably `@/plugins` and
- * `@/stores/*`. Importing other `@/...` internals will fail to resolve in the built bundle.
+ * Both are registered under the **Plugins** menu category, so in DuetWebControl they appear grouped
+ * together under "Plugins" in the navigation (and nowhere else). Flexible Layouts discovers every
+ * plugin route automatically, so BOTH also appear in its **Add widget -> Plugins** palette, where you
+ * drop the panel (or the page) onto one of your custom pages as a "Plugin page" widget.
+ *
+ * External plugins may only import DWC's externalised API (`@/plugins`, `@/stores/*`, vue, ...).
  */
 import { registerRoute } from "@/plugins";
 
-import ExamplePanelPage from "./ExamplePanelPage.vue";
+import ExamplePage from "./ExamplePage.vue";
+import ExamplePanel from "./ExamplePanel.vue";
 
-// registerRoute(component, menu) adds a route + a navigation entry.
-//   - The outer key ("Control") is the menu category. Valid categories include Control, Job,
-//     Files, Settings, Plugins (they map to DWC's menu sections).
-//   - The inner key ("ExamplePanel") is a unique route name.
-//   - `path` is the URL. Keep plugin pages under /Plugins/<something> to avoid clashes.
-//   - `translated: true` tells DWC the caption is literal display text, not an i18n key to look up.
-registerRoute(ExamplePanelPage, {
-	Control: {
-		ExamplePanel: {
-			icon: "mdi-puzzle-outline",
+// The outer key is the menu category; DWC lower-cases it, so "Plugins" maps to the built-in
+// `plugins` category (the purple puzzle section). Keep plugin paths under /Plugins/<id>/... so the
+// owning plugin is correctly attributed when a layout that embeds them is exported.
+registerRoute(ExamplePage, {
+	Plugins: {
+		FlexLayoutsExamplePage: {
+			icon: "mdi-page-layout-body",
+			caption: "Example Page",
+			translated: true,
+			path: "/Plugins/FlexLayoutsExample",
+		},
+	},
+});
+
+registerRoute(ExamplePanel, {
+	Plugins: {
+		FlexLayoutsExamplePanel: {
+			icon: "mdi-card-outline",
 			caption: "Example Panel",
 			translated: true,
-			path: "/Plugins/ExamplePanel",
+			path: "/Plugins/FlexLayoutsExample/Panel",
 		},
 	},
 });
