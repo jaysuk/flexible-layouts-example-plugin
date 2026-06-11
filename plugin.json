@@ -1,10 +1,14 @@
 {
-	"id": "FlexLayoutsExample",
-	"name": "Flexible Layouts Example",
-	"author": "Your Name",
-	"version": "1.0.0",
-	"license": "MIT",
-	"homepage": "https://github.com/jaysuk/flexible-layouts-example-plugin",
-	"dwcVersion": "auto",
-	"tags": ["example", "template", "flexible-layouts"]
+  "id": "FlexLayoutsExample",
+  "name": "Flexible Layouts Example",
+  "author": "Your Name",
+  "version": "1.0.1",
+  "license": "MIT",
+  "homepage": "https://github.com/jaysuk/flexible-layouts-example-plugin",
+  "dwcVersion": "auto",
+  "tags": [
+    "example",
+    "template",
+    "flexible-layouts"
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "flexible-layouts-example-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Example DuetWebControl plugin showing the two ways a plugin surfaces in Flexible Layouts: a full page and a compact panel. A starter template, and the dependency used by the example gallery layout.",
   "private": true,
   "license": "MIT",
