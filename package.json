@@ -1,17 +1,18 @@
 {
   "name": "flexible-layouts-example-plugin",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Example DuetWebControl plugin showing the two ways a plugin surfaces in Flexible Layouts: a full page and a compact panel. A starter template, and the dependency used by the example gallery layout.",
   "private": true,
   "license": "MIT",
   "homepage": "https://github.com/jaysuk/flexible-layouts-example-plugin",
   "scripts": {
     "typecheck": "dwc-plugin-typecheck",
-    "verify-build": "dwc-plugin-verify-build"
+    "verify-build": "dwc-plugin-verify-build",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.4",
-    "dwc-plugin-test-kit": "github:jaysuk/dwc-plugin-test-kit#v0.2.0",
+    "dwc-plugin-test-kit": "github:jaysuk/dwc-plugin-test-kit#v0.2.2",
     "vue": "^3.5.30",
     "vuetify": "^4.1.0"
   }

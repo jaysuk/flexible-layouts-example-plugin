@@ -2,10 +2,10 @@
   "id": "FlexLayoutsExample",
   "name": "Flexible Layouts Example",
   "author": "Your Name",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "homepage": "https://github.com/jaysuk/flexible-layouts-example-plugin",
-  "dwcVersion": "auto",
+  "dwcVersion": "auto-major",
   "tags": [
     "example",
     "template",
